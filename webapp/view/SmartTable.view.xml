@@ -1,0 +1,121 @@
+<mvc:View
+    controllerName="antericinfo.smartable.project4.controller.SmartTable"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    displayBlock="true">
+
+    <Page title="Product Management">
+        <content>
+            <smartFilterBar:SmartFilterBar
+    id="smartFilterBar"
+    entitySet="Products"
+    useToolbar="true"
+    showClearButton="true"
+    showRestoreButton="true"
+    showGoButton="true"
+    header="Product Filters">
+    <smartFilterBar:controlConfiguration>
+        <smartFilterBar:ControlConfiguration key="ID" label="Product ID" visibleInAdvancedArea="true" />
+        <smartFilterBar:ControlConfiguration key="ReleaseDate" label="Release Date" visibleInAdvancedArea="true" />
+        <smartFilterBar:ControlConfiguration key="Rating" label="Rating" visibleInAdvancedArea="true" />
+    </smartFilterBar:controlConfiguration>
+
+</smartFilterBar:SmartFilterBar>
+
+            <IconTabBar id="idIconTabBar" expandable="false" select="onTabSelect">
+                <items>
+                    <IconTabFilter
+                        text="Products"
+                        key="products"
+                        icon="sap-icon://product">
+
+                        <smartTable:SmartTable
+                            id="smartTableProducts"
+                            entitySet="Products"
+                            tableType="ResponsiveTable"
+                            header="Products"
+                            useExportToExcel="true"
+                            useVariantManagement="false"
+                            useTablePersonalisation="true"
+                            enableAutoBinding="true"
+                            showRowCount="true"
+                            smartFilterId="smartFilterBar"
+                            initiallyVisibleFields="ID,Name,Description,ReleaseDate,DiscontinuedDate,Rating,Price,CurrencyCode">
+                        </smartTable:SmartTable>
+
+                    </IconTabFilter>
+                    <IconTabFilter
+                        text="Suppliers"
+                        key="suppliers"
+                        icon="sap-icon://supplier">
+
+                        <smartTable:SmartTable
+                            id="smartTableSuppliers"
+                            entitySet="Suppliers"
+                            tableType="ResponsiveTable"
+                            header="Suppliers"
+                            useExportToExcel="true"
+                            useVariantManagement="false"
+                            useTablePersonalisation="true"
+                            enableAutoBinding="true"
+                            showRowCount="true"
+                            initiallyVisibleFields="ID,Name,Address/Street,Address/City,Address/State,Address/ZipCode,Address/Country">
+                        </smartTable:SmartTable>
+
+                    </IconTabFilter>
+                    <IconTabFilter text="Evaluation Details" icon="sap-icon://form" >
+            <f:SimpleForm
+              id="SForm"
+              editable="true"
+              layout="ResponsiveGridLayout"
+              class="sapUiSmallMargin">
+ 
+              <Label text="Food"   />
+              <Input id="id1" liveChange=".onValueChange"  width="50%"  valueStateText="Please enter Food to proceed further"/>
+ 
+              <Label text="Beverages "  />
+              <Input id="id2" liveChange=".onValueChange"  width="50%" valueStateText="Please enter food to proceed further" />
+ 
+              <Label text="Electronics"  />
+              <Input id="id3" liveChange=".onValueChange"  width="50%" valueStateText="Please enter beverages to proceed further"/>
+ 
+              <Label text="Total " />
+              <Input id="idTotal" editable="true"
+                  enabled="false" width="100%" />
+ 
+              <Button text="Save" press=".onSave" type="Accept" width="20%" />
+ 
+             <Label text="Rating" id="idRating2"   />
+             <Input id="idRating" placeholder="Rating" width="50%" liveChange=".onValueChange" valueStateText="enter value between 1 and 5"/>
+             <Label text="Price" id="idPrice2" />
+             <Input id="idPrice" placeholder="Price" width="50%" liveChange=".onValueChange" valueStateText="enter only 2 decimal places"/>
+              <Label text="Mail ID" required="true" />
+                            <Input id="idMail"
+                                   placeholder="Enter your mail ID"
+                                   liveChange=".onValueChange"
+                                   type="Email"
+                                   width="50%"
+                                    />
+
+              <Label text="Password" required="true" />
+              <Input id="idPassword"
+                    liveChange=".onValueChange"
+                     placeholder="Enter your password"
+                     type="Password"
+                     width="100%"
+                      />
+              <Button text="Submit" press=".onSubmit" type="Emphasized"  width="20%"/>
+ 
+            </f:SimpleForm>
+          </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>
+
